@@ -7,6 +7,7 @@ const NATION_ISO2: Record<Nation, keyof typeof countries> = {
   AUT: 'AT',
   BEL: 'BE',
   BGR: 'BG',
+  CAN: 'CA',
   CYP: 'CY',
   CZE: 'CZ',
   DEU: 'DE',
