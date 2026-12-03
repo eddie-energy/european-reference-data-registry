@@ -4,6 +4,7 @@ public enum Nation {
     AUT,
     BEL,
     BGR,
+    CAN,
     CYP,
     CZE,
     DEU,
