@@ -24,9 +24,11 @@ onMounted(async () => {
 
 <template>
   <main class="management">
-    <h1>Responsibilities</h1>
-    <p>Assign organizations to reference data objects and nations.</p>
-    <p v-if="loading">Loading…</p>
+    <header class="page-header">
+      <h1 class="page-title">Responsibilities</h1>
+      <p class="page-subtitle">Assign organizations to reference data objects and nations.</p>
+    </header>
+    <p v-if="loading" class="state">Loading…</p>
     <OrganizationsPanel v-else />
     <p v-if="errorMessage" role="alert" class="error">{{ errorMessage }}</p>
   </main>
@@ -34,18 +36,26 @@ onMounted(async () => {
 
 <style scoped>
 .management {
-  display: grid;
-  gap: var(--spacing-md);
-  align-content: start;
-  padding: var(--spacing-xxl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xlg);
 }
 
-h1,
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
 p {
   margin: 0;
 }
 
+.state {
+  color: var(--text-on-surface-variant);
+}
+
 .error {
-  color: var(--error);
+  color: var(--text-error);
 }
 </style>

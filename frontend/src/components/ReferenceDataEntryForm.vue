@@ -170,7 +170,7 @@ label {
 }
 
 .mandatory {
-  color: var(--error);
+  color: var(--text-error);
 }
 
 .actions {
@@ -181,12 +181,12 @@ label {
 }
 
 .error {
-  color: var(--error);
+  color: var(--text-error);
   margin: 0;
 }
 
 .hint {
   margin: 0;
-  opacity: 0.7;
+  color: var(--text-on-surface-variant);
 }
 </style>

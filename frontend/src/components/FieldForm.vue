@@ -4,6 +4,7 @@ import { createField } from '@/api'
 import type { components } from '@/schema'
 import ButtonLink from './ButtonLink.vue'
 import CustomSelect from './CustomSelect.vue'
+import PlusIcon from '@/assets/icons/PlusIcon.svg'
 import useToast from '@/composables/useToast'
 import { nations } from '@/constants/nations'
 import { maintainableNations, userRole } from '@/stores/userInfo'
@@ -140,9 +141,11 @@ const submit = async () => {
         </li>
       </ul>
     </div>
-    <label>
-      Nation
-      <span v-if="!isOperationalEntity" class="mandatory" title="Mandatory">*</span>
+    <label class="nation">
+      <span>
+        Nation
+        <span v-if="!isOperationalEntity" class="mandatory" title="Mandatory">*</span>
+      </span>
       <CustomSelect v-model="nation" :options="nationSelectOptions" placeholder="—" />
     </label>
     <label class="checkbox">
@@ -150,8 +153,8 @@ const submit = async () => {
       Mandatory
     </label>
     <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
-    <ButtonLink component="button" buttonStyle="secondary" size="compact" :disabled="submitting">
-      {{ submitting ? 'Adding…' : 'Add field' }}
+    <ButtonLink component="button" :disabled="submitting">
+      <PlusIcon aria-hidden="true" />{{ submitting ? 'Adding…' : 'Add field' }}
     </ButtonLink>
   </form>
 </template>
@@ -162,19 +165,26 @@ const submit = async () => {
   flex-wrap: wrap;
   align-items: end;
   gap: var(--spacing-md);
-  margin-block: var(--spacing-md);
 }
 
 label {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-on-surface-variant-high);
+}
+
+.nation {
+  min-width: 14rem;
 }
 
 .checkbox {
   flex-direction: row;
   align-items: center;
+  min-height: var(--control-height);
+  font-weight: 400;
 }
 
 .options {
@@ -198,7 +208,7 @@ label {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .option-list li {
@@ -208,12 +218,12 @@ label {
 }
 
 .error {
-  color: var(--error);
+  color: var(--text-error);
   margin: 0;
   flex-basis: 100%;
 }
 
 .mandatory {
-  color: var(--error);
+  color: var(--text-error);
 }
 </style>

@@ -25,29 +25,38 @@ const {
 
 <style scoped>
 .button {
-  --button-block-padding: var(--spacing);
-  --button-color: var(--light);
-  --button-bg-color: var(--teal);
-  display: flex;
+  --button-fg: var(--text-on-primary);
+  --button-bg: var(--surface-primary);
+  --button-border: var(--surface-primary);
+  --button-hover-fg: var(--text-on-primary);
+  --button-hover-bg: var(--surface-primary-hover);
+  --button-hover-border: var(--surface-primary-hover);
+  box-sizing: border-box;
+  display: inline-flex;
   align-items: center;
-  gap: var(--spacing);
-  padding: var(--button-block-padding) var(--spacing-xlg);
-  transition:
-    background-color 0.3s ease-in-out,
-    color 0.3s ease-in-out,
-    border-color 0.3s ease-in-out,
-    opacity 0.2s ease-in-out;
-  cursor: pointer;
-  color: var(--button-color);
-  background-color: var(--button-bg-color);
-  border: 1px solid var(--button-bg-color);
-  border-radius: var(--pill-radius);
-  font-size: 1rem;
-  line-height: 1.25rem;
-  width: fit-content;
-  height: fit-content;
-  text-decoration: none;
   justify-content: center;
+  gap: var(--spacing-sm);
+  width: fit-content;
+  min-height: var(--control-height);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--theme-transition);
+}
+
+.button:hover {
+  border-color: var(--button-hover-border);
+  background-color: var(--button-hover-bg);
+  color: var(--button-hover-fg);
 }
 
 .wide {
@@ -56,47 +65,63 @@ const {
 }
 
 .compact {
-  padding-inline: var(--spacing-md);
+  min-height: 2.25rem;
+  padding-inline: var(--spacing);
 }
 
-.button:hover {
-  color: var(--button-bg-color);
-  background-color: var(--button-color);
+.thicker {
+  min-height: 2.75rem;
+  padding-inline: var(--spacing-xlg);
+}
+
+.secondary {
+  --button-fg: var(--text-on-primary-variant);
+  --button-bg: var(--surface-container);
+  --button-border: var(--border-primary);
+  --button-hover-fg: var(--text-on-primary-strong);
+  --button-hover-bg: var(--surface-primary-container);
+  --button-hover-border: var(--border-primary-strong);
+}
+
+.tertiary {
+  --button-fg: var(--text-on-primary-variant);
+  --button-bg: transparent;
+  --button-border: transparent;
+  --button-hover-fg: var(--text-on-primary-strong);
+  --button-hover-bg: var(--surface-primary-container);
+  --button-hover-border: transparent;
+}
+
+.error {
+  --button-fg: var(--text-on-primary);
+  --button-bg: var(--surface-error-container);
+  --button-border: var(--surface-error-container);
+  --button-hover-bg: var(--surface-error-container-hover);
+  --button-hover-border: var(--surface-error-container-hover);
+}
+
+.error-secondary {
+  --button-fg: var(--text-error);
+  --button-bg: var(--surface-container);
+  --button-border: var(--border-error);
+  --button-hover-fg: var(--surface-error-container-hover);
+  --button-hover-bg: var(--surface-error);
+  --button-hover-border: var(--surface-error-container-hover);
 }
 
 .button.is-disabled,
 .button[disabled],
 .button[aria-disabled='true'] {
-  opacity: 40%;
+  --button-fg: var(--text-on-surface-variant);
+  --button-bg: var(--surface-container-lowest);
+  --button-border: var(--border-outline);
   cursor: not-allowed;
   pointer-events: none;
 }
 
-.secondary {
-  --button-bg-color: var(--light);
-  --button-color: var(--primary);
-  border-color: var(--button-color);
-}
-
-.error {
-  --button-bg-color: var(--error);
-  --button-color: var(--light);
-}
-
-.error-secondary {
-  --button-bg-color: var(--light);
-  --button-color: var(--error);
-  border-color: var(--button-color);
-}
-
-.tertiary {
-  --button-bg-color: transparent;
-  --button-color: var(--lavender);
-  border-color: transparent;
-}
-
-.tertiary:hover {
-  color: var(--light);
-  background-color: var(--lavender);
+.tertiary.is-disabled,
+.tertiary[disabled] {
+  --button-bg: transparent;
+  --button-border: transparent;
 }
 </style>

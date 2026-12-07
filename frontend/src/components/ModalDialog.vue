@@ -41,20 +41,21 @@ defineExpose({ showModal, close })
 <style scoped>
 .dialog {
   margin: auto;
-  width: 33vw;
+  box-sizing: border-box;
+  width: min(36rem, calc(100vw - 2rem));
   max-width: 1620px;
-  padding: var(--spacing-xxl);
-  border-radius: var(--spacing-xxl);
-  border: none;
-  color: var(--dark);
+  padding: var(--spacing-xlg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-outline-variant);
+  color: var(--text-on-surface);
   outline: none;
-  background-color: var(--light);
+  background-color: var(--surface-container);
   &::backdrop {
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: rgba(35, 35, 35, 0.4);
   }
 
   &.large {
-    width: 80vw;
+    width: min(80vw, calc(100vw - 2rem));
     min-height: 32rem;
   }
 
@@ -70,14 +71,31 @@ defineExpose({ showModal, close })
   margin-bottom: var(--spacing-xlg);
 }
 
+.title-domain {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+:deep(label:not(:has(input[type='checkbox'], input[type='radio']))) {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-on-surface-variant-high);
+}
+
 .close-button {
   display: flex;
+  padding: var(--spacing-xs);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
   cursor: pointer;
 
   svg {
-    color: var(--dark);
-    width: 2rem;
-    height: 2rem;
+    color: var(--text-on-surface-variant-high);
+    width: 1.5rem;
+    height: 1.5rem;
   }
 }
 

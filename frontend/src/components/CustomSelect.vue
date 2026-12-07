@@ -253,7 +253,8 @@ const handleBlur = () => closeDropdown()
   --dropdown-max-height: 15rem;
   color: var(--dark);
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
   line-height: 1.5;
   transition:
     border-radius 0.3s ease-in-out,
@@ -291,7 +292,9 @@ const handleBlur = () => closeDropdown()
 .main-option {
   display: flex;
   justify-content: space-between;
-  padding: var(--spacing-sm) var(--spacing-xlg);
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  padding: var(--spacing-xs) var(--spacing);
   align-items: center;
   border: 1px solid var(--input-border-color);
   border-radius: var(--spacing-sm);
@@ -307,6 +310,7 @@ const handleBlur = () => closeDropdown()
 
 .search {
   flex: 1;
+  min-height: 0;
   min-width: 0;
   padding: 0;
   border: none;
@@ -329,9 +333,13 @@ const handleBlur = () => closeDropdown()
   opacity: 0.6;
 }
 
+.main-option:hover {
+  background-color: var(--surface-primary-container);
+}
+
 .main-option:focus-within {
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px var(--teal-tint-bg);
+  border-color: var(--border-primary-strong);
+  box-shadow: var(--focus-ring);
 }
 
 .main-option.multiple {

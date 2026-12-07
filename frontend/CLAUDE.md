@@ -51,19 +51,22 @@ Node/pnpm Gradle plugin.
 - **Auth (`src/keycloak.ts`, `src/main.ts`, `src/api.ts`, `src/stores/userInfo.ts`)**: `main.ts`
   awaits `initAuth()` (Keycloak `check-sso`) and then mounts **whether or not** you are signed in —
   anonymous visitors browse as `viewer`. `keycloak.ts` also exports `login()`, `register()`,
-  `logout()` and `isAuthenticated()`; the sidebar shows Sign In / Create Account or the username plus
-  Sign Out. `api.ts` refreshes the token only when authenticated and attaches `Authorization:
+  `logout()` and `isAuthenticated()`; the top navbar (`AppNavbar.vue`) shows Sign In / Create Account
+  or the username plus Sign Out. `api.ts` refreshes the token only when authenticated and attaches `Authorization:
   Bearer …` when there is one — reads work without it, writes answer 401/403. The role comes from
   `GET /api/me` via `updateUserInfo()`; `userRole` is `viewer | participant | ndsf | coordinatingNdsf | operationalEntity`
   and per-nation NDSF scope is enforced by the backend, not the UI. Local Keycloak is the compose
   container on :8081 (realm `ceeds`, client `ceeds-frontend`, user `ceeds`/`ceeds`). Coordinating
   NDSFs retain assigned NDSF maintenance rights and access `/management/responsibilities` with
   nation choices from `coordinatingNdsfNations`; user and organization settings remain Operational Entity only.
-- **Styling**: no component library — `src/assets/main.css` defines the design system as CSS
-  custom properties (spacing scale, color palette, shadows, radii, tint/text color pairs via
-  `color-mix()`). Components use scoped `<style>` blocks that consume these variables (e.g.
-  `var(--spacing-lg)`, `var(--lavender)`); keep new UI consistent with this token set rather than
-  hardcoding values.
+- **Styling**: no component library — `src/assets/main.css` implements the INSIEME Design System
+  (Figma) as CSS custom properties named after its semantic tokens (`--surface-primary`,
+  `--text-on-surface-variant`, `--border-outline`, …) plus spacing/radius scales and shared classes
+  (`.card`, `.tag` with `tag-info`/`tag-success`/`tag-warning`/`tag-error`, `.alert`, `.page-title`).
+  Status mapping: Draft → info tag, Published → success, Has changes → warning. Components use scoped
+  `<style>` blocks that consume these variables; use the semantic tokens rather than hardcoding
+  values or the legacy aliases (`--teal`, `--dark`, `--error`, …) kept for older code. Font is Aptos
+  with system fallbacks (not self-hosted).
 - **Domain model**: a `ReferenceDataObject` has one or more `versions`, each with a
   `publishState` (`DRAFT`/`PUBLISHED`) and a list of `fields`. `viewer` and `participant` only ever
   see `PUBLISHED` versions/objects — the backend filters drafts out; `ndsf` also sees drafts (it adds

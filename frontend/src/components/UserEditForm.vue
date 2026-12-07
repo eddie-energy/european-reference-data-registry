@@ -128,10 +128,10 @@ p {
 }
 
 .hint {
-  opacity: 0.7;
+  color: var(--text-on-surface-variant);
 }
 
 .error {
-  color: var(--error);
+  color: var(--text-error);
 }
 </style>
