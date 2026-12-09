@@ -80,6 +80,8 @@
   --toast-info: var(--surface-info-container);
   --toast-neutral: var(--text-on-surface-variant-high);
 
+  --header-height: 69px;
+
   font-family:
     Aptos,
     'Segoe UI Variable',

@@ -13,6 +13,8 @@ import InfoCircleIcon from '@/assets/icons/InfoCircleIcon.svg'
 
 <style scoped>
 .banner {
+  position: sticky;
+  top: var(--header-height);
   background-color: var(--surface-info);
   border-bottom: 1px solid var(--border-info);
   color: var(--text-info);
@@ -22,6 +24,7 @@ import InfoCircleIcon from '@/assets/icons/InfoCircleIcon.svg'
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--spacing-sm);
   max-width: var(--content-max-width);
   margin: 0 auto;

@@ -70,12 +70,15 @@ const created = async () => {
   await refresh()
 }
 
-const chips = (labels: string[]) =>
+const chips = (labels: (string | { label: string; title: string })[]) =>
   labels.length
     ? h(
         'ul',
         { class: 'chips' },
-        labels.map((label) => h('li', { key: label }, label)),
+        labels.map((item) => {
+          const { label, title } = typeof item === 'string' ? { label: item, title: undefined } : item
+          return h('li', { key: label, title }, label)
+        }),
       )
     : h('span', { class: 'none' }, '—')
 
@@ -110,13 +113,21 @@ const columns: ColumnDef<ManagedOrganization, any>[] = [
   columnHelper.accessor((organization) => organization.responsibilities.length, {
     id: 'responsibilities',
     header: 'Responsibilities',
-    cell: (ctx) =>
-      chips(
-        ctx.row.original.responsibilities.map(
-          (item) =>
-            `${objectName(item.referenceDataObjectId)} · ${nationFlag(item.nation)} ${item.nation}`,
-        ),
-      ),
+    cell: (ctx) => {
+      const byObject = new Map<string, ManagedOrganization['nations']>()
+      for (const item of ctx.row.original.responsibilities) {
+        byObject.set(item.referenceDataObjectId, [
+          ...(byObject.get(item.referenceDataObjectId) ?? []),
+          item.nation,
+        ])
+      }
+      return chips(
+        [...byObject].map(([objectId, objectNations]) => ({
+          label: `${objectName(objectId)} · ${objectNations.length} ${objectNations.length === 1 ? 'nation' : 'nations'}`,
+          title: [...objectNations].sort().map((nation) => `${nationFlag(nation)} ${nation}`).join(', '),
+        })),
+      )
+    },
   }),
   columnHelper.display({
     id: 'actions',

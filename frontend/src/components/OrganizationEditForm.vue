@@ -29,7 +29,7 @@ const nationOptions = computed(() =>
     ? nations
     : nations.filter((nation) => coordinatingNdsfNations.value.includes(nation.value)),
 )
-const newNation = ref<Nation | ''>(nationOptions.value[0]?.value ?? '')
+const newNations = ref<Nation[]>([])
 const saving = ref(false)
 const errorMessage = ref('')
 const { confirm } = useConfirmDialog()
@@ -45,10 +45,26 @@ const visibleResponsibilities = computed(() =>
   ),
 )
 
-const alreadyAssigned = computed(() =>
-  organization.responsibilities.some(
-    (item) => item.referenceDataObjectId === newObjectId.value && item.nation === newNation.value,
+const unassignedNations = computed(() =>
+  newNations.value.filter(
+    (nation) =>
+      !organization.responsibilities.some(
+        (item) => item.referenceDataObjectId === newObjectId.value && item.nation === nation,
+      ),
   ),
+)
+const responsibilityGroups = computed(() => {
+  const groups = new Map<string, components['schemas']['OrganizationResponsibilityDto'][]>()
+  for (const item of visibleResponsibilities.value) {
+    const group = groups.get(item.referenceDataObjectId) ?? []
+    group.push(item)
+    groups.set(item.referenceDataObjectId, group)
+  }
+  return [...groups].map(([objectId, items]) => ({ objectId, items }))
+})
+
+const alreadyAssigned = computed(
+  () => newNations.value.length > 0 && !unassignedNations.value.length,
 )
 
 const objectName = (id: string) =>
@@ -89,25 +105,21 @@ const save = async () => {
 }
 
 const assign = async () => {
-  const nation = newNation.value
-  if (
-    !newObjectId.value ||
-    !nation ||
-    alreadyAssigned.value ||
-    !mayManageResponsibilities.value ||
-    !nationOptions.value.some((option) => option.value === nation)
+  const toAssign = unassignedNations.value.filter((nation) =>
+    nationOptions.value.some((option) => option.value === nation),
   )
-    return
-  await run(
-    async () =>
-      (
-        await assignResponsibility(newObjectId.value, {
-          organizationId: organization.id,
-          nation,
-        })
-      ).error,
-    'Responsibility assigned',
-  )
+  if (!newObjectId.value || !toAssign.length || !mayManageResponsibilities.value) return
+  const assigned = await run(async () => {
+    for (const nation of toAssign) {
+      const { error } = await assignResponsibility(newObjectId.value, {
+        organizationId: organization.id,
+        nation,
+      })
+      if (error) return error
+    }
+    return undefined
+  }, 'Responsibility assigned')
+  if (assigned) newNations.value = []
 }
 
 const remove = async (item: components['schemas']['OrganizationResponsibilityDto']) => {
@@ -132,13 +144,15 @@ const remove = async (item: components['schemas']['OrganizationResponsibilityDto
           {{ label }}
         </label>
       </fieldset>
-      <fieldset v-if="hasNdsfRole">
-        <legend>Nations</legend>
-        <label v-for="nation in nations" :key="nation.value" class="check">
-          <input v-model="selectedNations" type="checkbox" :value="nation.value" />
-          {{ nation.label }}
-        </label>
-      </fieldset>
+      <div v-if="hasNdsfRole" class="field">
+        <span>Nations</span>
+        <CustomSelect
+          v-model="selectedNations"
+          :options="nations"
+          placeholder="Select nations"
+          multiple
+        />
+      </div>
       <p v-else-if="organization.responsibilities.length" class="hint">
         Removing all NDSF roles removes this organization's responsibilities.
       </p>
@@ -164,27 +178,27 @@ const remove = async (item: components['schemas']['OrganizationResponsibilityDto
         <thead>
           <tr>
             <th>Object</th>
-            <th>Nation</th>
-            <th></th>
+            <th>Nations</th>
           </tr>
         </thead>
         <tbody>
-          <tr
-            v-for="item in visibleResponsibilities"
-            :key="`${item.referenceDataObjectId}:${item.nation}`"
-          >
-            <td>{{ objectName(item.referenceDataObjectId) }}</td>
-            <td>{{ nationFlag(item.nation) }} {{ item.nation }}</td>
+          <tr v-for="group in responsibilityGroups" :key="group.objectId">
+            <td>{{ objectName(group.objectId) }}</td>
             <td>
-              <ButtonLink
-                type="button"
-                button-style="error-secondary"
-                size="compact"
-                :disabled="saving || !mayManageResponsibilities"
-                @click="remove(item)"
-              >
-                Remove
-              </ButtonLink>
+              <ul class="nation-tags">
+                <li v-for="item in group.items" :key="item.nation" class="tag tag-info">
+                  {{ nationFlag(item.nation) }} {{ item.nation }}
+                  <button
+                    type="button"
+                    class="tag-remove"
+                    :aria-label="`Remove ${item.nation}`"
+                    :disabled="saving || !mayManageResponsibilities"
+                    @click="remove(item)"
+                  >
+                    ×
+                  </button>
+                </li>
+              </ul>
             </td>
           </tr>
         </tbody>
@@ -208,19 +222,26 @@ const remove = async (item: components['schemas']['OrganizationResponsibilityDto
             </option>
           </select>
         </label>
-        <label>
-          Nation
+        <div class="field">
+          <span>Nations</span>
           <CustomSelect
-            v-model="newNation"
+            v-model="newNations"
             :options="nationOptions"
-            placeholder="Select a nation"
+            placeholder="Select nations"
+            multiple
           />
-        </label>
-        <ButtonLink type="submit" button-style="primary" :disabled="saving || alreadyAssigned">
+        </div>
+        <ButtonLink
+          type="submit"
+          button-style="primary"
+          :disabled="saving || !unassignedNations.length"
+        >
           Assign
         </ButtonLink>
       </form>
-      <p v-if="isNdsf && alreadyAssigned" class="hint">This assignment already exists.</p>
+      <p v-if="isNdsf && alreadyAssigned" class="hint">
+        {{ newNations.length > 1 ? 'These assignments already exist.' : 'This assignment already exists.' }}
+      </p>
     </section>
 
     <p v-if="errorMessage" role="alert" class="error">{{ errorMessage }}</p>
@@ -247,9 +268,33 @@ fieldset {
   border-radius: var(--default-border-radius);
 }
 
-label {
+label,
+.field {
   display: grid;
   gap: var(--spacing-xs);
+}
+
+.nation-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-remove {
+  padding: 0 var(--spacing-xs);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tag-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .check {
