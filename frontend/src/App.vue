@@ -4,9 +4,9 @@ import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import AlertToastList from './components/AlertToastList.vue'
 import AppFooter from './components/AppFooter.vue'
+import AppNavbar from './components/AppNavbar.vue'
 import BetaBanner from './components/BetaBanner.vue'
 import ConfirmDialog from './components/ConfirmDialog.vue'
-import SidebarNavigation from './components/SidebarNavigation.vue'
 
 const route = useRoute()
 
@@ -19,12 +19,12 @@ useHead(computed(() => (route.meta.title ? { title: route.meta.title } : {})))
 <template>
   <ConfirmDialog />
   <AlertToastList />
-  <BetaBanner />
-  <div class="content-grid">
-    <SidebarNavigation class="sticky sidebar" />
-    <RouterView v-slot="{ Component }" class="main-default">
+  <div class="app-shell">
+    <AppNavbar />
+    <BetaBanner />
+    <RouterView v-slot="{ Component }">
       <Transition mode="out-in">
-        <component :is="Component" />
+        <component :is="Component" class="page" />
       </Transition>
     </RouterView>
     <AppFooter />
@@ -42,23 +42,24 @@ useHead(computed(() => (route.meta.title ? { title: route.meta.title } : {})))
   opacity: 0;
 }
 
-.content-grid {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: 1fr auto;
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-.main-default {
-  min-width: 0;
+.page {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-xxl) var(--spacing-xxl) var(--spacing-xxxl);
 }
 
-.sidebar {
-  grid-row: span 2;
-}
-
-.sticky {
-  position: sticky;
-  top: 0;
-  z-index: 3;
+@media (max-width: 40rem) {
+  .page {
+    padding-inline: var(--spacing-md);
+  }
 }
 </style>

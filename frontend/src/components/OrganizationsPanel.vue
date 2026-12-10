@@ -21,6 +21,8 @@ import ModalDialog from '@/components/ModalDialog.vue'
 import OrganizationCreateForm from '@/components/OrganizationCreateForm.vue'
 import OrganizationEditForm from '@/components/OrganizationEditForm.vue'
 import SortableTable from '@/components/SortableTable.vue'
+import PlusIcon from '@/assets/icons/PlusIcon.svg'
+import SearchIcon from '@/assets/icons/SearchIcon.svg'
 import { nationFlag } from '@/constants/nations'
 import { organizationRoleLabels } from '@/constants/organizationRoles'
 
@@ -68,12 +70,15 @@ const created = async () => {
   await refresh()
 }
 
-const chips = (labels: string[]) =>
+const chips = (labels: (string | { label: string; title: string })[]) =>
   labels.length
     ? h(
         'ul',
         { class: 'chips' },
-        labels.map((label) => h('li', { key: label }, label)),
+        labels.map((item) => {
+          const { label, title } = typeof item === 'string' ? { label: item, title: undefined } : item
+          return h('li', { key: label, title }, label)
+        }),
       )
     : h('span', { class: 'none' }, '—')
 
@@ -108,13 +113,21 @@ const columns: ColumnDef<ManagedOrganization, any>[] = [
   columnHelper.accessor((organization) => organization.responsibilities.length, {
     id: 'responsibilities',
     header: 'Responsibilities',
-    cell: (ctx) =>
-      chips(
-        ctx.row.original.responsibilities.map(
-          (item) =>
-            `${objectName(item.referenceDataObjectId)} · ${nationFlag(item.nation)} ${item.nation}`,
-        ),
-      ),
+    cell: (ctx) => {
+      const byObject = new Map<string, ManagedOrganization['nations']>()
+      for (const item of ctx.row.original.responsibilities) {
+        byObject.set(item.referenceDataObjectId, [
+          ...(byObject.get(item.referenceDataObjectId) ?? []),
+          item.nation,
+        ])
+      }
+      return chips(
+        [...byObject].map(([objectId, objectNations]) => ({
+          label: `${objectName(objectId)} · ${objectNations.length} ${objectNations.length === 1 ? 'nation' : 'nations'}`,
+          title: [...objectNations].sort().map((nation) => `${nationFlag(nation)} ${nation}`).join(', '),
+        })),
+      )
+    },
   }),
   columnHelper.display({
     id: 'actions',
@@ -174,23 +187,25 @@ const table = useVueTable({
     id="panel-organizations"
     role="region"
     aria-label="Organizations and responsibilities"
-    class="panel"
+    class="panel card"
   >
     <div class="toolbar">
-      <input
-        v-model="search"
-        type="search"
-        placeholder="Search by name, role or nation"
-        aria-label="Search organizations"
-      />
+      <span class="search-field">
+        <SearchIcon aria-hidden="true" />
+        <input
+          v-model="search"
+          type="search"
+          placeholder="Search by name, role or nation"
+          aria-label="Search organizations"
+        />
+      </span>
       <ButtonLink
         v-if="userRole === 'operationalEntity'"
         type="button"
         button-style="primary"
-        size="compact"
         @click="openCreate"
       >
-        Create organization
+        <PlusIcon aria-hidden="true" />Create organization
       </ButtonLink>
     </div>
 
@@ -228,9 +243,9 @@ const table = useVueTable({
 
 <style scoped>
 .panel {
-  display: grid;
-  gap: var(--spacing-md);
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 p {
@@ -240,18 +255,35 @@ p {
 .toolbar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-xlg);
+  border-bottom: 1px solid var(--border-outline-variant);
 }
 
-.toolbar input {
-  flex: 1 1 18rem;
-  max-width: 28rem;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: 1px solid var(--input-border-color);
-  border-radius: var(--default-border-radius);
+.search-field {
+  position: relative;
+  display: flex;
+  flex: 0 1 24rem;
+}
+
+.search-field svg {
+  position: absolute;
+  top: 50%;
+  left: var(--spacing);
+  transform: translateY(-50%);
+  color: var(--text-on-surface-variant);
+  pointer-events: none;
+}
+
+.search-field input {
+  flex: 1;
+  padding-left: 2.25rem;
 }
 
 .error {
-  color: var(--error);
+  padding: var(--spacing-md) var(--spacing-xlg);
+  color: var(--text-error);
 }
 </style>

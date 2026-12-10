@@ -3,7 +3,7 @@ import type { components } from '@/schema'
 import { computed } from 'vue'
 import ButtonLink from './ButtonLink.vue'
 import ArrowRightIcon from '@/assets/icons/ArrowRightIcon.svg'
-import CardIcon from '@/assets/icons/CardIcon.svg'
+import NetworkIcon from '@/assets/icons/NetworkIcon.svg'
 import { userRole } from '@/stores/userInfo'
 import { deleteReferenceDataObject, unlinkField } from '@/api'
 import { updateReferenceDataObjects } from '@/stores/referenceDataObject'
@@ -60,136 +60,144 @@ const latestPublishedVersion = computed(() =>
 const hasChanges = computed(
   () => latestVersion.value?.publishState === 'DRAFT' && !!latestPublishedVersion.value,
 )
-
-const iconAccentClass = computed(() => {
-  if (hasChanges.value) return 'accent-lavender'
-  if (latestVersion.value?.publishState === 'PUBLISHED') return 'accent-teal'
-  return userRole.value === 'operationalEntity' ? 'accent-peach' : 'accent-turquiese'
-})
 </script>
 
 <template>
-  <div class="reference-data-object-card">
-    <div class="icon-chip" :class="iconAccentClass" aria-hidden="true">
-      <CardIcon class="icon" />
+  <article class="reference-data-object-card card">
+    <div class="card-head">
+      <div class="icon-tile" aria-hidden="true"><NetworkIcon /></div>
+      <div class="title-block">
+        <h3 class="name">{{ name }}</h3>
+        <span v-if="category" class="tag tag-secondary">{{
+          category === 'ROLE' ? 'Role' : 'Service'
+        }}</span>
+      </div>
     </div>
-    <h3 class="name">{{ name }}</h3>
-    <span v-if="category" class="chip category-chip">{{ category === 'ROLE' ? 'Role' : 'Service' }}</span>
-    <p>{{ description }}</p>
+    <p class="description">{{ description }}</p>
     <p v-if="userRole === 'operationalEntity' && latestVersion" class="version-info">
       <template v-if="hasChanges">
         Version {{ latestPublishedVersion!.versionCode }} ({{ latestVersion.versionCode }})
-        <span class="chip chip-changes">HAS CHANGES</span>
+        <span class="tag tag-warning">Has changes</span>
       </template>
       <template v-else>
         Version {{ latestVersion.versionCode }}
         <span
-          class="chip"
-          :class="latestVersion.publishState === 'PUBLISHED' ? 'chip-published' : 'chip-draft'"
+          class="tag"
+          :class="latestVersion.publishState === 'PUBLISHED' ? 'tag-success' : 'tag-info'"
         >
-          {{ latestVersion.publishState }}
+          {{ latestVersion.publishState === 'PUBLISHED' ? 'Published' : 'Draft' }}
         </span>
       </template>
     </p>
     <div class="actions">
+      <ButtonLink component="RouterLink" :to="`/reference-data-objects/${id}`">
+        Explore <ArrowRightIcon aria-hidden="true" />
+      </ButtonLink>
       <ButtonLink
         v-if="userRole === 'operationalEntity'"
         component="RouterLink"
         :to="{ path: `/reference-data-objects/${id}`, query: { tab: 'edit' } }"
-        class="edit-button"
+        buttonStyle="secondary"
       >
         Edit
       </ButtonLink>
-      <ButtonLink
+      <span
         v-if="userRole === 'operationalEntity'"
-        component="button"
-        buttonStyle="error-secondary"
-        class="delete-button"
-        :disabled="!canDeleteObject"
+        class="delete-slot"
         :title="!canDeleteObject ? 'Remove all fields before deleting this object' : undefined"
-        @click="deleteObject"
       >
-        Delete
-      </ButtonLink>
-      <ButtonLink
-        component="RouterLink"
-        :to="`/reference-data-objects/${id}`"
-        buttonStyle="secondary"
-        class="explore-button"
-      >
-        Explore <ArrowRightIcon />
-      </ButtonLink>
+        <ButtonLink
+          component="button"
+          buttonStyle="error-secondary"
+          :disabled="!canDeleteObject"
+          @click="deleteObject"
+        >
+          Delete
+        </ButtonLink>
+      </span>
     </div>
-  </div>
+  </article>
 </template>
 
 <style scoped>
 .reference-data-object-card {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  height: 100%;
-  width: 100%;
-  padding: var(--spacing-xxl) var(--spacing-xlg);
   gap: var(--spacing-md);
-  background-color: var(--light);
-  border-radius: var(--default-border-radius);
-  box-shadow: var(--card-shadow);
-  text-align: left;
-  transition:
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+  height: 100%;
+  padding: var(--spacing-xlg);
+  transition: var(--theme-transition);
 }
 
 .reference-data-object-card:hover {
-  box-shadow: var(--card-shadow-hover);
-  transform: translateY(-2px);
+  border-color: var(--border-outline);
 }
 
-.icon-chip {
+.card-head {
   display: flex;
+  align-items: flex-start;
+  gap: var(--spacing);
+}
+
+.icon-tile {
+  display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-container-highest);
+  color: var(--surface-primary);
+}
+
+.icon-tile svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
 }
 
 .name {
   margin: 0;
-  font-size: 1.375rem;
-  font-weight: 700;
-  text-wrap: wrap;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
-.category-chip {
-  background: var(--lavender-tint-bg);
-  color: var(--lavender-tint-text);
-}
-
-p {
-  margin: 0 0 var(--spacing-md);
+.description {
   flex: 1;
-  color: var(--dark);
-}
-
-.icon {
-  color: inherit;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text-on-surface-variant);
 }
 
 .version-info {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-sm);
-  flex: none;
   margin: 0;
-  font-size: 0.85rem;
-  color: var(--dark);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--border-outline-variant);
+  font-size: 0.875rem;
+  color: var(--text-on-surface-variant);
 }
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--spacing-sm);
-  margin-top: auto;
-  width: 100%;
-  justify-content: flex-start;
+}
+
+.delete-slot {
+  margin-left: auto;
 }
 </style>

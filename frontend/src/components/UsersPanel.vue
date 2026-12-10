@@ -15,6 +15,8 @@ import { managementOrganizations } from '@/stores/managementOrganizations'
 import { nations } from '@/constants/nations'
 import ModalDialog from '@/components/ModalDialog.vue'
 import SortableTable from '@/components/SortableTable.vue'
+import PlusIcon from '@/assets/icons/PlusIcon.svg'
+import SearchIcon from '@/assets/icons/SearchIcon.svg'
 import UserEditForm from '@/components/UserEditForm.vue'
 
 type ManagementUser = components['schemas']['ManagementUserDto']
@@ -128,16 +130,19 @@ const table = useVueTable({
 </script>
 
 <template>
-  <section id="panel-users" role="tabpanel" aria-labelledby="tab-users" class="panel">
+  <section id="panel-users" role="tabpanel" aria-labelledby="tab-users" class="panel card">
     <div class="toolbar">
-      <input
-        v-model="search"
-        type="search"
-        placeholder="Search by username, country or organization"
-        aria-label="Search users"
-      />
-      <ButtonLink type="button" button-style="primary" size="compact" @click="openCreate">
-        Create user
+      <span class="search-field">
+        <SearchIcon aria-hidden="true" />
+        <input
+          v-model="search"
+          type="search"
+          placeholder="Search by username, country or organization"
+          aria-label="Search users"
+        />
+      </span>
+      <ButtonLink type="button" button-style="primary" @click="openCreate">
+        <PlusIcon aria-hidden="true" />Create user
       </ButtonLink>
     </div>
 
@@ -163,9 +168,9 @@ const table = useVueTable({
 
 <style scoped>
 .panel {
-  display: grid;
-  gap: var(--spacing-md);
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 p {
@@ -175,18 +180,35 @@ p {
 .toolbar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-xlg);
+  border-bottom: 1px solid var(--border-outline-variant);
 }
 
-.toolbar input {
-  flex: 1 1 18rem;
-  max-width: 28rem;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: 1px solid var(--input-border-color);
-  border-radius: var(--default-border-radius);
+.search-field {
+  position: relative;
+  display: flex;
+  flex: 0 1 24rem;
+}
+
+.search-field svg {
+  position: absolute;
+  top: 50%;
+  left: var(--spacing);
+  transform: translateY(-50%);
+  color: var(--text-on-surface-variant);
+  pointer-events: none;
+}
+
+.search-field input {
+  flex: 1;
+  padding-left: 2.25rem;
 }
 
 .error {
-  color: var(--error);
+  padding: var(--spacing-md) var(--spacing-xlg);
+  color: var(--text-error);
 }
 </style>

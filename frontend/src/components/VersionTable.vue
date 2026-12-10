@@ -15,11 +15,8 @@ defineProps<{
           <th :colspan>
             <span class="version-label">
               Version {{ versionCode }}
-              <span
-                class="chip"
-                :class="publishState === 'PUBLISHED' ? 'chip-published' : 'chip-draft'"
-              >
-                {{ publishState }}
+              <span class="tag" :class="publishState === 'PUBLISHED' ? 'tag-success' : 'tag-info'">
+                {{ publishState === 'PUBLISHED' ? 'Published' : 'Draft' }}
               </span>
             </span>
           </th>
@@ -44,15 +41,21 @@ defineProps<{
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 :deep(th),
 :deep(td) {
   text-align: left;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-bottom: 1px solid var(--border-color);
+  padding: var(--spacing) var(--spacing-md);
+  border-bottom: 1px solid var(--border-outline-variant);
   white-space: nowrap;
+}
+
+:deep(th) {
+  font-weight: 600;
+  color: var(--text-on-surface-variant-high);
+  border-bottom-color: var(--border-outline);
 }
 
 .row-move,
@@ -81,8 +84,8 @@ table {
 }
 
 .version-row th {
-  background-color: var(--surface-alt);
-  font-weight: 600;
+  background-color: var(--surface-container-highest);
+  color: var(--text-on-primary-strong);
 }
 
 .version-label {

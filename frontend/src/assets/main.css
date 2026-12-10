@@ -1,7 +1,4 @@
 :root {
-  --banner-height: 2rem;
-
-  /* Spacings */
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
   --spacing: 0.75rem;
@@ -9,61 +6,95 @@
   --spacing-lg: 1.25rem;
   --spacing-xlg: 1.5rem;
   --spacing-xxl: 2rem;
-  --default-border-radius: 0.75rem;
+  --spacing-xxxl: 3rem;
 
-  --theme-transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  --content-max-width: 80rem;
+  --control-height: 2.5rem;
 
-  /* Theme Color */
-  --teal: #1d8279;
-  --turquiese: #40b8b2;
-  --lavender: #6c6fa9;
-  --lime: #dedb2e;
-  --peach: #f3975c;
-  --dark: #3b3b3a;
-  --light: #ffffff;
-  --error: #c50f0f;
-  --primary: var(--dark);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-pill: 999px;
+  --default-border-radius: var(--radius-md);
+  --chip-radius: var(--radius-pill);
 
-  /* Surfaces */
-  --surface-alt: #f7f7f5;
+  --theme-transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 
-  /* Borders */
-  --border-color: #e4e4e4;
-  --input-border-color: #d0d0d0;
+  --surface: #f5f5f5;
+  --surface-container: #ffffff;
+  --surface-container-lowest: #ececec;
+  --surface-container-highest: #e8f2f2;
+  --surface-primary: #1d8279;
+  --surface-primary-hover: #176861;
+  --surface-primary-strong: #114e49;
+  --surface-primary-container: #f4f9f8;
+  --surface-secondary: #6c6fa9;
+  --surface-secondary-container: #f8f8fb;
+  --surface-error: #f8e9e9;
+  --surface-error-container: #941616;
+  --surface-error-container-hover: #6f1111;
+  --surface-success: #e7f6e6;
+  --surface-success-container: #0a8400;
+  --surface-warning: #fdeade;
+  --surface-warning-container: #925b37;
+  --surface-info: #e8edfd;
+  --surface-info-container: #1039b8;
 
-  /* Shadows */
-  --card-shadow: 0 2px 6px rgba(59, 59, 58, 0.06), 0 10px 24px rgba(59, 59, 58, 0.08);
-  --card-shadow-hover: 0 4px 10px rgba(59, 59, 58, 0.08), 0 16px 32px rgba(59, 59, 58, 0.12);
+  --text-on-surface: #232323;
+  --text-on-surface-variant: #626261;
+  --text-on-surface-variant-high: #2f2f2e;
+  --text-on-primary: #ffffff;
+  --text-on-primary-variant: #176861;
+  --text-on-primary-strong: #114e49;
+  --text-on-secondary: #4f5290;
+  --text-error: #b91c1c;
+  --text-success: #086300;
+  --text-warning: #925b37;
+  --text-info: #1039b8;
 
-  /* Radii */
-  --pill-radius: 1.5rem;
-  --chip-radius: 999px;
-  --icon-chip-radius: 0.625rem;
+  --border-outline: #d8d8d8;
+  --border-outline-strong: #898989;
+  --border-outline-variant: #ececec;
+  --border-primary: #1d8279;
+  --border-primary-strong: #114e49;
+  --border-secondary: #c7c8e0;
+  --border-error: #941616;
+  --border-success: #0a8400;
+  --border-warning: #f8c19d;
+  --border-info: #a1b5f5;
 
-  /* Accessible tint backgrounds + darkened on-tint text (for badges) */
-  --teal-tint-bg: color-mix(in srgb, var(--teal) 10%, white);
-  --teal-tint-text: color-mix(in srgb, var(--teal) 85%, black);
-  --lavender-tint-bg: color-mix(in srgb, var(--lavender) 10%, white);
-  --lavender-tint-text: color-mix(in srgb, var(--lavender) 85%, black);
+  --teal: var(--surface-primary);
+  --dark: var(--text-on-surface);
+  --light: var(--surface-container);
+  --error: var(--text-error);
+  --primary: var(--text-on-surface);
+  --surface-alt: var(--surface);
+  --border-color: var(--border-outline-variant);
+  --input-border-color: var(--border-outline);
+  --teal-tint-bg: var(--surface-container-highest);
+  --teal-tint-text: var(--text-on-primary-variant);
 
-  /* Pre-resolved accessible text color for each brand color used as a solid fill */
-  --on-teal: var(--light);
-  --on-lavender: var(--light);
-  --on-turquiese: var(--dark);
-  --on-lime: var(--dark);
-  --on-peach: var(--dark);
+  --focus-ring: 0 0 0 2px var(--surface-container), 0 0 0 4px var(--border-primary-strong);
 
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --toast-danger: var(--surface-error-container);
+  --toast-succes: var(--surface-success-container);
+  --toast-info: var(--surface-info-container);
+  --toast-neutral: var(--text-on-surface-variant-high);
 
-  /* Toast Colors */
-  --toast-danger: var(--error);
-  --toast-succes: #238739;
-  --toast-info: var(--turquiese);
-  --toast-neutral: var(--dark);
+  --header-height: 69px;
+
+  font-family:
+    Aptos,
+    'Segoe UI Variable',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--text-on-surface);
 }
 
 body {
   margin: 0;
+  background-color: var(--surface);
 }
 
 svg {
@@ -71,108 +102,162 @@ svg {
   height: 1rem;
 }
 
-/* Eyebrow badge — soft pill label above a heading */
-.badge {
+a {
+  color: var(--text-on-primary-variant);
+}
+
+a:hover {
+  color: var(--text-on-primary-strong);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.card {
+  box-sizing: border-box;
+  background-color: var(--surface-container);
+  border: 1px solid var(--border-outline-variant);
+  border-radius: var(--radius-md);
+}
+
+.page-title {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.375rem;
+  color: var(--text-on-surface-variant);
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.tag {
   display: inline-flex;
   align-items: center;
+  gap: var(--spacing-xs);
+  box-sizing: border-box;
   width: fit-content;
-  padding: var(--spacing-xs) var(--spacing-md);
-  border-radius: var(--chip-radius);
+  height: 1.5rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--border-outline);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-container);
+  color: var(--text-on-surface-variant-high);
   font-size: 0.75rem;
   font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  line-height: 1;
   white-space: nowrap;
 }
 
-.badge-teal {
-  background-color: var(--teal-tint-bg);
-  color: var(--teal-tint-text);
+.tag-primary {
+  background-color: var(--surface-primary-container);
+  border-color: var(--border-primary);
+  color: var(--text-on-primary-variant);
 }
 
-.badge-lavender {
-  background-color: var(--lavender-tint-bg);
-  color: var(--lavender-tint-text);
+.tag-secondary {
+  background-color: var(--surface-secondary-container);
+  border-color: var(--border-secondary);
+  color: var(--text-on-secondary);
 }
 
-/* Status chip — solid-fill tag, e.g. DRAFT / PUBLISHED */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--spacing-xs) var(--spacing);
-  border-radius: var(--chip-radius);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.4;
+.tag-info {
+  background-color: var(--surface-info);
+  border-color: var(--border-info);
+  color: var(--text-info);
 }
 
-.chip-draft {
-  background-color: var(--peach);
-  color: var(--on-peach);
+.tag-success {
+  background-color: var(--surface-success);
+  border-color: var(--border-success);
+  color: var(--text-success);
 }
 
-.chip-published {
-  background-color: var(--teal);
-  color: var(--on-teal);
+.tag-warning {
+  background-color: var(--surface-warning);
+  border-color: var(--border-warning);
+  color: var(--text-warning);
 }
 
-.chip-changes {
-  background-color: var(--lavender);
-  color: var(--on-lavender);
+.tag-error {
+  background-color: var(--surface-error);
+  border-color: var(--border-error);
+  color: var(--text-error);
 }
 
-/* Icon chip — small colored square accent on cards; color set by .accent-* */
-.icon-chip {
-  width: 2rem;
-  height: 2rem;
-  flex-shrink: 0;
-  border-radius: var(--icon-chip-radius);
+.alert {
+  display: flex;
+  gap: var(--spacing);
+  padding: var(--spacing) var(--spacing-md);
+  border: 1px solid var(--border-info);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-info);
+  color: var(--text-info);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
-.accent-teal {
-  background-color: var(--teal);
-  color: var(--on-teal);
+.alert svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
-.accent-turquiese {
-  background-color: var(--turquiese);
-  color: var(--on-turquiese);
+.alert p {
+  margin: 0;
 }
 
-.accent-lavender {
-  background-color: var(--lavender);
-  color: var(--on-lavender);
-}
-
-.accent-lime {
-  background-color: var(--lime);
-  color: var(--on-lime);
-}
-
-.accent-peach {
-  background-color: var(--peach);
-  color: var(--on-peach);
-}
-
-/* Global form primitives */
 input[type='text'],
 input[type='number'],
 input[type='url'],
+input[type='search'],
+input[type='password'],
+input[type='date'],
 input:not([type]),
 select,
 textarea {
   box-sizing: border-box;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: 1px solid var(--input-border-color);
-  border-radius: var(--spacing-sm);
-  background-color: var(--light);
-  color: var(--dark);
+  min-height: var(--control-height);
+  padding: var(--spacing-sm) var(--spacing);
+  border: 1px solid var(--border-outline);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-container);
+  color: var(--text-on-surface);
   font-family: inherit;
-  font-size: 0.95rem;
-  transition:
-    var(--theme-transition),
-    box-shadow 0.2s ease;
+  font-size: 0.875rem;
+  transition: var(--theme-transition);
+}
+
+input[type='text']:hover,
+input[type='number']:hover,
+input[type='url']:hover,
+input[type='search']:hover,
+input[type='password']:hover,
+input[type='date']:hover,
+input:not([type]):hover,
+select:hover,
+textarea:hover {
+  background-color: var(--surface-primary-container);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background-color: var(--surface-container-lowest);
+  color: var(--text-on-surface-variant);
+  cursor: not-allowed;
 }
 
 textarea {
@@ -183,18 +268,25 @@ textarea {
 input[type='text']:focus-visible,
 input[type='number']:focus-visible,
 input[type='url']:focus-visible,
+input[type='search']:focus-visible,
+input[type='password']:focus-visible,
+input[type='date']:focus-visible,
+input:not([type]):focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: none;
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px var(--teal-tint-bg);
+  border-color: var(--border-primary-strong);
 }
 
 input[type='checkbox'] {
-  width: 1.1rem;
-  height: 1.1rem;
-  accent-color: var(--teal);
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--surface-primary);
   cursor: pointer;
+}
+
+.optional-hint {
+  font-weight: 400;
+  color: var(--text-on-surface-variant);
 }
 
 .auth-failed {
@@ -206,12 +298,12 @@ input[type='checkbox'] {
   min-height: 100vh;
   padding: var(--spacing-xxl);
   text-align: center;
-  color: var(--primary);
+  color: var(--text-on-surface);
 }
 
 .auth-failed h1 {
   margin: 0;
-  color: var(--error);
+  color: var(--text-error);
 }
 
 .auth-failed p {

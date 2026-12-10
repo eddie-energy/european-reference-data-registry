@@ -75,17 +75,17 @@ const progressBarDuration = `${duration}ms`
 
 <style scoped>
 .toast {
-  color: var(--dark);
+  color: var(--text-on-surface);
   --severity-color: var(--toast-info);
   z-index: 10;
   position: relative;
-  border-radius: 1rem;
+  border-radius: var(--radius-sm);
   display: flex;
   gap: var(--spacing-md);
-  background-color: rgba(from var(--severity-color) r g b / 0.1);
+  background-color: color-mix(in srgb, var(--severity-color) 10%, var(--surface-container));
   width: fit-content;
   padding: var(--spacing);
-  box-shadow: 0px 3px 10px 0px #00000040;
+  box-shadow: 0 4px 16px rgba(35, 35, 35, 0.16);
   min-width: 15vw;
   opacity: 1;
   overflow: hidden;

@@ -45,10 +45,10 @@ onMounted(load)
 
 <template>
   <main class="management">
-    <h1>User management</h1>
+    <h1 class="page-title">User management</h1>
     <TabBar v-model="activeTab" :tabs />
 
-    <p v-if="loading">Loading…</p>
+    <p v-if="loading" class="state">Loading…</p>
     <template v-else>
       <UsersPanel v-if="activeTab === 'users'" />
       <OrganizationsPanel v-else />
@@ -59,18 +59,26 @@ onMounted(load)
 
 <style scoped>
 .management {
-  display: grid;
-  gap: var(--spacing-md);
-  align-content: start;
-  padding: var(--spacing-xxl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xlg);
 }
 
-h1,
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
 p {
   margin: 0;
 }
 
+.state {
+  color: var(--text-on-surface-variant);
+}
+
 .error {
-  color: var(--error);
+  color: var(--text-error);
 }
 </style>

@@ -36,23 +36,31 @@ const move = (offset: number, event: KeyboardEvent) => {
 <style scoped>
 .tab-bar {
   display: flex;
-  gap: var(--spacing-xs);
-  border-bottom: 1px solid var(--border-color);
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-outline-variant);
 }
 
 button {
-  padding: var(--spacing-sm) var(--spacing-lg);
+  margin-bottom: -1px;
+  padding: var(--spacing) var(--spacing-xs);
   border: none;
   border-bottom: 3px solid transparent;
   background: none;
-  color: inherit;
+  color: var(--text-on-surface-variant);
   font: inherit;
+  font-size: 1rem;
   cursor: pointer;
+  transition: var(--theme-transition);
+}
+
+button:hover {
+  color: var(--text-on-primary-strong);
 }
 
 button.active {
-  border-bottom-color: var(--teal);
-  color: var(--teal-tint-text);
+  border-bottom-color: var(--text-on-primary-variant);
+  color: var(--text-on-primary-strong);
   font-weight: 600;
 }
 </style>

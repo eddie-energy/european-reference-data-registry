@@ -52,14 +52,13 @@ const submit = async () => {
 
 <template>
   <main class="create-reference-data-object">
-    <p class="breadcrumb">
-      <RouterLink to="/">S3 Reference Data Registry</RouterLink> → Create Reference Data Object
-    </p>
-    <div class="section-heading">
-      <span class="badge badge-teal">New Reference Data Object</span>
-      <h1>Create Reference Data Object</h1>
-    </div>
-    <form class="create-form" @submit.prevent="submit">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <RouterLink to="/">S3 Reference Data Registry</RouterLink>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Create Reference Data Object</span>
+    </nav>
+    <h1 class="page-title">Create Reference Data Object</h1>
+    <form class="create-form card" @submit.prevent="submit">
       <label>
         Name
         <input v-model="name" type="text" required />
@@ -69,7 +68,7 @@ const submit = async () => {
         <textarea v-model="description" required></textarea>
       </label>
       <div class="category-field">
-        <span>Category (optional)</span>
+        <span>Category <span class="optional-hint">(optional)</span></span>
         <OptionalSelect
           label="Category"
           :options="referenceDataObjectCategoryLabels"
@@ -78,7 +77,7 @@ const submit = async () => {
         />
       </div>
       <div class="category-field">
-        <span>Functional building block (optional)</span>
+        <span>Functional building block <span class="optional-hint">(optional)</span></span>
         <OptionalSelect
           label="Functional building block"
           :options="functionalBuildingBlockLabels"
@@ -102,52 +101,35 @@ const submit = async () => {
 
 <style scoped>
 .create-reference-data-object {
-  padding: var(--spacing-xxl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xlg);
 }
 
 .breadcrumb {
-  color: var(--dark);
-  font-size: 0.85rem;
-  opacity: 0.7;
-}
-
-.breadcrumb a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.section-heading {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--spacing-sm);
-  margin-block: var(--spacing-lg) var(--spacing-xxl);
-}
-
-.section-heading h1 {
-  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-on-surface-variant);
 }
 
 .create-form {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
-  max-width: 32rem;
-  padding: var(--spacing-xxl);
-  background: var(--light);
-  border-radius: var(--default-border-radius);
-  box-shadow: var(--card-shadow);
+  max-width: 36rem;
+  padding: var(--spacing-xlg);
 }
 
-label {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-}
-
+label,
 .category-field {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-on-surface-variant-high);
 }
 
 .error-banner {
@@ -155,22 +137,23 @@ label {
   align-items: center;
   gap: var(--spacing-sm);
   margin: 0;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--spacing-sm);
-  background-color: color-mix(in srgb, var(--error) 10%, white);
-  color: color-mix(in srgb, var(--error) 85%, black);
-  font-size: 0.9rem;
+  padding: var(--spacing) var(--spacing-md);
+  border: 1px solid var(--border-error);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-error);
+  color: var(--text-error);
+  font-size: 0.875rem;
 }
 
 .error-icon {
   flex-shrink: 0;
-  color: var(--error);
+  color: var(--text-error);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
 }
 </style>

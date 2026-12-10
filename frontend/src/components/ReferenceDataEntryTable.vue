@@ -20,6 +20,7 @@ import CustomSelect from './CustomSelect.vue'
 import ReferenceDataEntryForm from './ReferenceDataEntryForm.vue'
 import ModalDialog from './ModalDialog.vue'
 import VersionTable from './VersionTable.vue'
+import PlusIcon from '@/assets/icons/PlusIcon.svg'
 import { useConfirmDialog } from '@/composables/confirm-dialog'
 import useToast from '@/composables/useToast'
 import { referenceDataObject } from '@/stores/referenceDataObject'
@@ -59,7 +60,10 @@ const load = async () => {
 
 onMounted(load)
 watch(() => version.id, load)
-watch(() => version.id, () => (selectedNations.value = []))
+watch(
+  () => version.id,
+  () => (selectedNations.value = []),
+)
 
 const openCreate = () => {
   editing.value = undefined
@@ -169,7 +173,7 @@ const columns = computed<ColumnDef<ReferenceDataEntryDto, any>[]>(() => [
       return h(
         'span',
         {
-          class: 'chip chip-incomplete',
+          class: 'tag tag-error',
           title: showVersionCode
             ? `This reference data entry was last complete as of version ${lastComplete}; a mandatory field added since then has no value.`
             : 'This reference data entry has never had values for all of its mandatory fields.',
@@ -271,20 +275,17 @@ const table = useVueTable({
 </script>
 
 <template>
-  <section class="reference-data-entries">
+  <section class="reference-data-entries card">
     <header class="reference-data-entries-header">
-      <h3>Reference Data Entries</h3>
-      <ButtonLink
+      <h2 class="section-title">Reference Data Entries</h2>
+      <span
         v-if="editable"
-        component="button"
-        buttonStyle="secondary"
-        size="compact"
-        :disabled="!version.fields.length"
         :title="!version.fields.length ? 'Add fields to this version first' : undefined"
-        @click="openCreate"
       >
-        New Reference Data Entry
-      </ButtonLink>
+        <ButtonLink component="button" :disabled="!version.fields.length" @click="openCreate">
+          <PlusIcon aria-hidden="true" />New Reference Data Entry
+        </ButtonLink>
+      </span>
     </header>
 
     <div v-if="referenceDataEntries.length" class="filters">
@@ -370,30 +371,33 @@ const table = useVueTable({
 
 <style scoped>
 .reference-data-entries {
-  margin-block: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .reference-data-entries-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-md);
-}
-
-.reference-data-entries-header h3 {
-  margin: 0;
+  padding: var(--spacing-lg) var(--spacing-xlg);
+  border-bottom: 1px solid var(--border-outline-variant);
 }
 
 .empty {
-  opacity: 0.7;
+  margin: 0;
+  padding: var(--spacing-lg) var(--spacing-xlg);
+  color: var(--text-on-surface-variant);
 }
 
 .filters {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  gap: var(--spacing-md);
-  margin-block: var(--spacing-md);
+  gap: var(--spacing);
+  padding: var(--spacing-md) var(--spacing-xlg);
 }
 
 .nation-filter {
@@ -406,12 +410,6 @@ const table = useVueTable({
   flex: 1 1 16rem;
   min-width: 0;
   max-width: 28rem;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: 1px solid var(--input-border-color);
-  border-radius: var(--spacing-sm);
-  font-size: 1rem;
-  line-height: 1.5;
-  box-sizing: border-box;
 }
 
 th.sortable {
@@ -420,20 +418,16 @@ th.sortable {
 }
 
 th.sortable:hover {
-  color: var(--teal);
+  color: var(--text-on-primary-strong);
 }
 
 .sort-hint {
-  opacity: 0.4;
+  color: var(--text-on-surface-variant);
 }
 
 .row-actions {
   display: flex;
+  justify-content: flex-end;
   gap: var(--spacing-sm);
-}
-
-.chip-incomplete {
-  background-color: var(--error);
-  color: var(--light);
 }
 </style>
