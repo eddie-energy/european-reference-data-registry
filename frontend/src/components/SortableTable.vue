@@ -1,6 +1,9 @@
 <script setup lang="ts" generic="T">
+import { computed } from 'vue'
 import { FlexRender } from '@tanstack/vue-table'
 import type { Table } from '@tanstack/vue-table'
+import PaginationBar from '@/components/PaginationBar.vue'
+import { pageSizeOptions } from '@/constants/pagination'
 
 const { table, emptyMessage, noMatchMessage } = defineProps<{
   table: Table<T>
@@ -9,6 +12,18 @@ const { table, emptyMessage, noMatchMessage } = defineProps<{
 }>()
 
 const ariaSortValues = { asc: 'ascending', desc: 'descending' } as const
+
+const page = computed({
+  get: () => table.getState().pagination.pageIndex + 1,
+  set: (value) => table.setPageIndex(value - 1),
+})
+
+const pageSize = computed({
+  get: () => table.getState().pagination.pageSize,
+  set: (value) => table.setPageSize(value),
+})
+
+const textValue = (value: unknown) => (typeof value === 'string' ? value : undefined)
 
 const ariaSort = (sorted: false | 'asc' | 'desc') => (sorted ? ariaSortValues[sorted] : 'none')
 </script>
@@ -52,13 +67,25 @@ const ariaSort = (sorted: false | 'asc' | 'desc') => (sorted ? ariaSortValues[so
       </thead>
       <TransitionGroup tag="tbody" name="row">
         <tr v-for="row in table.getRowModel().rows" :key="row.id">
-          <td v-for="cell in row.getVisibleCells()" :key="cell.id">
+          <td
+            v-for="cell in row.getVisibleCells()"
+            :key="cell.id"
+            :class="{ truncate: textValue(cell.getValue()) }"
+            :title="textValue(cell.getValue())"
+          >
             <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
           </td>
         </tr>
       </TransitionGroup>
     </table>
   </div>
+  <PaginationBar
+    v-if="table.getRowModel().rows.length"
+    v-model:page="page"
+    v-model:page-size="pageSize"
+    :total="table.getPrePaginationRowModel().rows.length"
+    :page-sizes="pageSizeOptions"
+  />
 </template>
 
 <style scoped>
@@ -84,6 +111,11 @@ td {
   padding: var(--spacing) var(--spacing-md);
   border-bottom: 1px solid var(--border-outline-variant);
   vertical-align: middle;
+}
+
+td.truncate {
+  max-width: var(--table-cell-max-width);
+  overflow-wrap: anywhere;
 }
 
 th {

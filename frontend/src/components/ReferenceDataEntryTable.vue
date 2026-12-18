@@ -4,6 +4,7 @@ import {
   createColumnHelper,
   FlexRender,
   getCoreRowModel,
+  getPaginationRowModel,
   getSortedRowModel,
   useVueTable,
 } from '@tanstack/vue-table'
@@ -20,6 +21,8 @@ import CustomSelect from './CustomSelect.vue'
 import ReferenceDataEntryForm from './ReferenceDataEntryForm.vue'
 import ModalDialog from './ModalDialog.vue'
 import VersionTable from './VersionTable.vue'
+import PaginationBar from './PaginationBar.vue'
+import { defaultPageSize, pageSizeOptions } from '@/constants/pagination'
 import PlusIcon from '@/assets/icons/PlusIcon.svg'
 import { useConfirmDialog } from '@/composables/confirm-dialog'
 import useToast from '@/composables/useToast'
@@ -263,6 +266,8 @@ const table = useVueTable({
   getRowId: (row) => row.id,
   getCoreRowModel: getCoreRowModel(),
   getSortedRowModel: getSortedRowModel(),
+  getPaginationRowModel: getPaginationRowModel(),
+  initialState: { pagination: { pageSize: defaultPageSize } },
   state: {
     get sorting() {
       return sorting.value
@@ -271,6 +276,16 @@ const table = useVueTable({
   onSortingChange: (updater) => {
     sorting.value = typeof updater === 'function' ? updater(sorting.value) : updater
   },
+})
+
+const page = computed({
+  get: () => table.getState().pagination.pageIndex + 1,
+  set: (value) => table.setPageIndex(value - 1),
+})
+
+const pageSize = computed({
+  get: () => table.getState().pagination.pageSize,
+  set: (value) => table.setPageSize(value),
 })
 </script>
 
@@ -344,12 +359,23 @@ const table = useVueTable({
         <td
           v-for="cell in row.getVisibleCells()"
           :key="cell.id"
-          :class="{ 'row-actions': cell.column.id === 'actions' }"
+          :class="{
+            'row-actions': cell.column.id === 'actions',
+            truncate: typeof cell.getValue() === 'string',
+          }"
+          :title="typeof cell.getValue() === 'string' ? (cell.getValue() as string) : undefined"
         >
           <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
         </td>
       </tr>
     </VersionTable>
+    <PaginationBar
+      v-if="!loading && filteredReferenceDataEntries.length"
+      v-model:page="page"
+      v-model:page-size="pageSize"
+      :total="filteredReferenceDataEntries.length"
+      :page-sizes="pageSizeOptions"
+    />
 
     <ModalDialog
       ref="dialog"
