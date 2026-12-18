@@ -5,6 +5,7 @@ import {
   createColumnHelper,
   getCoreRowModel,
   getFilteredRowModel,
+  getPaginationRowModel,
   getSortedRowModel,
   useVueTable,
 } from '@tanstack/vue-table'
@@ -14,6 +15,7 @@ import { managementUsers, updateManagementUsers } from '@/stores/managementUsers
 import { managementOrganizations } from '@/stores/managementOrganizations'
 import { nations } from '@/constants/nations'
 import ModalDialog from '@/components/ModalDialog.vue'
+import { defaultPageSize } from '@/constants/pagination'
 import SortableTable from '@/components/SortableTable.vue'
 import PlusIcon from '@/assets/icons/PlusIcon.svg'
 import SearchIcon from '@/assets/icons/SearchIcon.svg'
@@ -112,6 +114,8 @@ const table = useVueTable({
   getRowId: (row) => row.id,
   getCoreRowModel: getCoreRowModel(),
   getSortedRowModel: getSortedRowModel(),
+  getPaginationRowModel: getPaginationRowModel(),
+  initialState: { pagination: { pageSize: defaultPageSize } },
   getFilteredRowModel: getFilteredRowModel(),
   globalFilterFn: (row, _columnId, filterValue: string) =>
     matchesSearch(row.original, filterValue.trim().toLowerCase()),

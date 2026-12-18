@@ -5,6 +5,7 @@ import {
   createColumnHelper,
   getCoreRowModel,
   getFilteredRowModel,
+  getPaginationRowModel,
   getSortedRowModel,
   useVueTable,
 } from '@tanstack/vue-table'
@@ -20,6 +21,7 @@ import { mayManageResponsibilities, userRole } from '@/stores/userInfo'
 import ModalDialog from '@/components/ModalDialog.vue'
 import OrganizationCreateForm from '@/components/OrganizationCreateForm.vue'
 import OrganizationEditForm from '@/components/OrganizationEditForm.vue'
+import { defaultPageSize } from '@/constants/pagination'
 import SortableTable from '@/components/SortableTable.vue'
 import PlusIcon from '@/assets/icons/PlusIcon.svg'
 import SearchIcon from '@/assets/icons/SearchIcon.svg'
@@ -76,7 +78,8 @@ const chips = (labels: (string | { label: string; title: string })[]) =>
         'ul',
         { class: 'chips' },
         labels.map((item) => {
-          const { label, title } = typeof item === 'string' ? { label: item, title: undefined } : item
+          const { label, title } =
+            typeof item === 'string' ? { label: item, title: undefined } : item
           return h('li', { key: label, title }, label)
         }),
       )
@@ -124,7 +127,10 @@ const columns: ColumnDef<ManagedOrganization, any>[] = [
       return chips(
         [...byObject].map(([objectId, objectNations]) => ({
           label: `${objectName(objectId)} · ${objectNations.length} ${objectNations.length === 1 ? 'nation' : 'nations'}`,
-          title: [...objectNations].sort().map((nation) => `${nationFlag(nation)} ${nation}`).join(', '),
+          title: [...objectNations]
+            .sort()
+            .map((nation) => `${nationFlag(nation)} ${nation}`)
+            .join(', '),
         })),
       )
     },
@@ -165,6 +171,8 @@ const table = useVueTable({
   getRowId: (row) => row.id,
   getCoreRowModel: getCoreRowModel(),
   getSortedRowModel: getSortedRowModel(),
+  getPaginationRowModel: getPaginationRowModel(),
+  initialState: { pagination: { pageSize: defaultPageSize } },
   getFilteredRowModel: getFilteredRowModel(),
   globalFilterFn: (row, _columnId, filterValue: string) =>
     matchesSearch(row.original, filterValue.trim().toLowerCase()),

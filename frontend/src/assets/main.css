@@ -1,4 +1,5 @@
 :root {
+  --table-cell-max-width: 24rem;
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
   --spacing: 0.75rem;

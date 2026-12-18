@@ -52,6 +52,12 @@ table {
   white-space: nowrap;
 }
 
+:deep(td.truncate) {
+  max-width: var(--table-cell-max-width);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 :deep(th) {
   font-weight: 600;
   color: var(--text-on-surface-variant-high);

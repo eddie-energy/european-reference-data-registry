@@ -8,7 +8,8 @@ import ExternalLinkIcon from '@/assets/icons/ExternalLinkIcon.svg'
 import { BASE_URL } from '@/config'
 import { userRole } from '@/stores/userInfo'
 import useToast from '@/composables/useToast'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import PaginationBar from '@/components/PaginationBar.vue'
 import type { components } from '@/schema'
 
 onMounted(async () => {
@@ -38,6 +39,27 @@ const filteredReferenceDataObjects = computed(() =>
   (visibleReferenceDataObjects.value ?? []).filter(
     (object) => !categoryFilter.value || object.category === categoryFilter.value,
   ),
+)
+
+const cardsPerPage = ref(12)
+const cardPage = ref(1)
+
+const pagedReferenceDataObjects = computed(() =>
+  filteredReferenceDataObjects.value.slice(
+    (cardPage.value - 1) * cardsPerPage.value,
+    cardPage.value * cardsPerPage.value,
+  ),
+)
+
+watch(categoryFilter, () => {
+  cardPage.value = 1
+})
+
+watch(
+  () => filteredReferenceDataObjects.value.length,
+  (length) => {
+    cardPage.value = Math.min(cardPage.value, Math.max(1, Math.ceil(length / cardsPerPage.value)))
+  },
 )
 
 const swaggerUrl = `${BASE_URL}/swagger-ui.html`
@@ -74,12 +96,17 @@ const swaggerUrl = `${BASE_URL}/swagger-ui.html`
       </header>
       <div v-if="filteredReferenceDataObjects.length" class="card-grid">
         <ReferenceDataObjectCard
-          v-for="referenceDataObject in filteredReferenceDataObjects"
+          v-for="referenceDataObject in pagedReferenceDataObjects"
           :key="referenceDataObject.id"
           v-bind="referenceDataObject"
         />
       </div>
       <p v-else class="empty">No reference data objects in this category.</p>
+      <PaginationBar
+        v-model:page="cardPage"
+        v-model:page-size="cardsPerPage"
+        :total="filteredReferenceDataObjects.length"
+      />
     </section>
     <section class="section" aria-labelledby="developers-heading">
       <h2 id="developers-heading">Developers</h2>
